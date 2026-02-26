@@ -1,0 +1,82 @@
+import {chromium, test} from "@playwright/test";
+import MainPage from "../pom/MainPage";
+import SignUpLoginPage from "../pom/SignUpLoginPage";
+import {customerInfo} from "../utils/dataSet";
+import AccountInformationPage from "../pom/AccountInformationPage";
+import AccountCreatedPage from "../pom/AccountCreatedPage";
+
+let page;
+let context;
+let browser;
+
+const headless = false;
+
+let mainPage;
+let signUpLoginPage;
+let accountInfoPage;
+let accountCreatedPage;
+
+test.describe("Login Page", async () => {
+    const blockedDomains = ['doubleclick.net', 'googlesyndication.com', 'googleadservices.com', 'adservice.google.com', 'adsystem.com', 'facebook.net', 'analytics'];
+
+    test.beforeAll(async () => {
+        browser = await chromium.launch({
+            headless,
+            args: ['--disable-notifications', '--disable-extensions', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--remote-allow-origins=*', ...(headless ? ['--window-size=1920,1080'] : [])]
+        });
+    });
+    test.beforeEach(async () => {
+        context = await browser.newContext({
+            viewport: {width: 1920, height: 1000}, permissions: []
+        });
+
+        // Block ads/trackers for THIS test's context
+        await context.route('**/*', route => {
+            const url = route.request().url();
+            if (blockedDomains.some(domain => url.includes(domain))) {
+                return route.abort();
+            }
+            route.continue();
+        });
+
+        page = await context.newPage();
+        mainPage = new MainPage(page);
+        signUpLoginPage = new SignUpLoginPage(page);
+        accountInfoPage = new AccountInformationPage(page)
+        accountCreatedPage = new AccountCreatedPage(page)
+    });
+    test.afterEach(async () => {
+        await context.close();
+    });
+    test.afterAll(async () => {
+        await browser.close();
+    });
+
+    test("Test Case 1: Register User", async () => {
+
+        const {fullName, psw, firstName, lastName, bookName, addressFirstLine, addressSecondLine, state, city, zipCode, phoneNumber} = customerInfo()
+        const email = await mainPage.generateEmailAddress(fullName)
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnSignUpLoginButton()
+
+        await signUpLoginPage.isNewUserFormDisplayed()
+        await signUpLoginPage.doNewUserSignUp(fullName, email)
+
+        await accountInfoPage.isEnterAccountInformationVisible()
+        await accountInfoPage.selectRandomGender()
+        await accountInfoPage.doEnterPsw(psw)
+        await accountInfoPage.doSelectDOB()
+        await accountInfoPage.doCheckBoxes()
+        await accountInfoPage.doAddressInformation(firstName, lastName, bookName, addressFirstLine, addressSecondLine, state, city, zipCode, phoneNumber);
+
+        await accountCreatedPage.isAccountCreatedVisible()
+        await accountCreatedPage.doClickOnContinueButton()
+        await accountCreatedPage.verifyTheLoggedInUsername(fullName)
+
+        await mainPage.doClickOnDeleteButton()
+        await accountCreatedPage.verifyAccountDeletedMsg()
+        await accountCreatedPage.isContinueButtonVisible()
+    })
+})
