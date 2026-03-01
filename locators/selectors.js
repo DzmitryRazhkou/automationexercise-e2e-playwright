@@ -6,10 +6,18 @@ export const mainPageLocators = {
 
 export const signUpLoginPageLocators = {
 
+    // New User Sign Up!:
     newUserFormLocator: "//div[@class='signup-form']",
+    loginToYourAccountFormLocator: "//div[@class='login-form']",
     nameInputLocator: "//input[@data-qa='signup-name']",
     emailInputLocator: "//input[@data-qa='signup-email']",
     signUpLoginButtonLocator: "//button[@data-qa='signup-button']",
+
+    // Login To Your Account:
+    emailLoginInputLocator: "//input[@data-qa='login-email']",
+    passwordLoginInputLocator: "//input[@data-qa='login-password']",
+    loginButtonLocator: "//button[@data-qa='login-button']",
+    errorMsgLocator: "Your email or password is incorrect!",
 }
 
 export const accountInformationPageLocators = {
