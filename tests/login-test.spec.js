@@ -2,6 +2,8 @@ import {chromium, test} from "@playwright/test";
 import MainPage from "../pom/MainPage";
 import SignUpLoginPage from "../pom/SignUpLoginPage";
 import {customerInfo} from "../utils/dataSet";
+
+const loginData = require("../fixture/login-data.json");
 import AccountInformationPage from "../pom/AccountInformationPage";
 import AccountCreatedPage from "../pom/AccountCreatedPage";
 
@@ -54,7 +56,19 @@ test.describe("Login Page", async () => {
 
     test("Test Case 1: Register User", async () => {
 
-        const {fullName, psw, firstName, lastName, bookName, addressFirstLine, addressSecondLine, state, city, zipCode, phoneNumber} = customerInfo()
+        const {
+            fullName,
+            psw,
+            firstName,
+            lastName,
+            bookName,
+            addressFirstLine,
+            addressSecondLine,
+            state,
+            city,
+            zipCode,
+            phoneNumber
+        } = customerInfo()
         const email = await mainPage.generateEmailAddress(fullName)
 
         await mainPage.navigateToMainPageURL()
@@ -78,5 +92,35 @@ test.describe("Login Page", async () => {
         await mainPage.doClickOnDeleteButton()
         await accountCreatedPage.verifyAccountDeletedMsg()
         await accountCreatedPage.isContinueButtonVisible()
+    })
+    test("Test Case 2: Login User with correct email and password", async () => {
+
+        const email = loginData.loginEmail
+        const password = loginData.loginPsw
+        const fullName = loginData.loginFullName
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnSignUpLoginButton()
+
+        await signUpLoginPage.isLoginToYourAccountDisplayed()
+        await signUpLoginPage.doLoginSuccess(email, password)
+        await accountCreatedPage.verifyTheLoggedInUsername(fullName)
+
+    })
+    test("Test Case 3: Login User with incorrect email and password", async () => {
+
+
+        const {fullName, psw} = customerInfo()
+        const email = await mainPage.generateEmailAddress(fullName)
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnSignUpLoginButton()
+
+        await signUpLoginPage.isLoginToYourAccountDisplayed()
+        await signUpLoginPage.doLoginFailure(email, psw)
+        await signUpLoginPage.verifyErrorMessage()
+
     })
 })
