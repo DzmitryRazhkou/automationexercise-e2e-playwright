@@ -1,5 +1,6 @@
 {
   "loginEmail": "joedoe@gmail.com",
   "loginPsw": "123456$",
-  "loginFullName": "Joe DOe"
+  "loginFullName": "Joe DOe",
+  "fileUploadPath": "/Users/dzmitryrazhkou/Documents/Automation/Playwright/automationexercise-e2e-playwright/uploadFile/olly.jpg"
 }

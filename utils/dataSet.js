@@ -69,6 +69,8 @@ export const customerInfo = () => {
     const city = faker.location.city();
     const updateTotalPrice = faker.number.int({min: 1, max: 50});
     const updateBookName = faker.book.title();
+    const subject = faker.lorem.words(3);
+    const msg = faker.lorem.sentences(3)
 
     return {
         psw,
@@ -92,6 +94,8 @@ export const customerInfo = () => {
         zipCode: getRandomUSZipCode(),
         country: getCountry(),
         dob: getRandomDOBAccurate(),
-        gender: getRandomGender()
+        gender: getRandomGender(),
+        msg,
+        subject
     };
 };

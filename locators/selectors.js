@@ -1,7 +1,9 @@
 export const mainPageLocators = {
     logoLocator: "//img[@src='/static/images/home/logo.png']",
     signUpLoginButtonLocator: "//a[@href='/login']",
+    contactUsButtonLocator: "//a[@href='/contact_us']",
     deleteButtonLocator: "//a[@href='/delete_account']",
+    logOutButtonLocator: "//a[@href='/logout']",
 }
 
 export const signUpLoginPageLocators = {
@@ -18,6 +20,7 @@ export const signUpLoginPageLocators = {
     passwordLoginInputLocator: "//input[@data-qa='login-password']",
     loginButtonLocator: "//button[@data-qa='login-button']",
     errorMsgLocator: "Your email or password is incorrect!",
+    errorMsgEmailAlreadyExistLocator: "Email Address already exist!"
 }
 
 export const accountInformationPageLocators = {
@@ -50,4 +53,15 @@ export const accountCreatedPageLocators = {
     accountCreatedLabelLocator: "//h2[@data-qa='account-created']",
     continueButtonLocator: "//a[@data-qa='continue-button']",
     accountDeletedLocator: "//b[contains(text(),'Account Deleted!')]",
+}
+
+export const contactUsPageLocators = {
+
+    getInTouchLabelLocator: "Get In Touch",
+    nameInputLocator: "input[data-qa='name']",
+    emailInputLocator: "input[data-qa='email']",
+    subjectInputLocator: "input[data-qa='subject']",
+    messageInputLocator: "[data-qa='message']",
+    uploadFileLocator: "input[name='upload_file']",
+    submitButtonLocator: "input[data-qa='submit-button']"
 }

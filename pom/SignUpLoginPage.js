@@ -16,6 +16,7 @@ class SignUpLoginPage extends BasePage {
         this.passwordLoginInput = page.locator(signUpLoginPageLocators.passwordLoginInputLocator)
         this.loginButton = page.locator(signUpLoginPageLocators.loginButtonLocator)
         this.errorMessage = page.getByText(signUpLoginPageLocators.errorMsgLocator)
+        this.errorMsgEmailAlreadyExist = page.getByText(signUpLoginPageLocators.errorMsgEmailAlreadyExistLocator)
     }
 
     async isNewUserFormDisplayed() {
@@ -69,6 +70,15 @@ class SignUpLoginPage extends BasePage {
 
         const errorMsg = await this.errorMessage
         const errorMsgTxt = "Your email or password is incorrect!"
+
+        console.log(`Verifying Error Message: '${errorMsgTxt}'`)
+        await expect(errorMsg).toContainText(errorMsgTxt)
+    }
+
+    async verifyErrorMessageEmailAlreadyExist() {
+
+        const errorMsg = await this.errorMsgEmailAlreadyExist
+        const errorMsgTxt = "Email Address already exist!"
 
         console.log(`Verifying Error Message: '${errorMsgTxt}'`)
         await expect(errorMsg).toContainText(errorMsgTxt)
