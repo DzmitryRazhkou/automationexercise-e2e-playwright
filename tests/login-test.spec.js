@@ -6,6 +6,7 @@ import {customerInfo} from "../utils/dataSet";
 const loginData = require("../fixture/login-data.json");
 import AccountInformationPage from "../pom/AccountInformationPage";
 import AccountCreatedPage from "../pom/AccountCreatedPage";
+import ContactUsPage from "../pom/ContactUsPage";
 
 let page;
 let context;
@@ -17,6 +18,7 @@ let mainPage;
 let signUpLoginPage;
 let accountInfoPage;
 let accountCreatedPage;
+let contactUsPage
 
 test.describe("Login Page", async () => {
     const blockedDomains = ['doubleclick.net', 'googlesyndication.com', 'googleadservices.com', 'adservice.google.com', 'adsystem.com', 'facebook.net', 'analytics'];
@@ -46,6 +48,7 @@ test.describe("Login Page", async () => {
         signUpLoginPage = new SignUpLoginPage(page);
         accountInfoPage = new AccountInformationPage(page)
         accountCreatedPage = new AccountCreatedPage(page)
+        contactUsPage = new ContactUsPage(page)
     });
     test.afterEach(async () => {
         await context.close();
@@ -122,5 +125,53 @@ test.describe("Login Page", async () => {
         await signUpLoginPage.doLoginFailure(email, psw)
         await signUpLoginPage.verifyErrorMessage()
 
+    })
+    test("Test Case 4: Logout User", async () => {
+
+        const email = loginData.loginEmail
+        const password = loginData.loginPsw
+        const fullName = loginData.loginFullName
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnSignUpLoginButton()
+
+        await signUpLoginPage.isLoginToYourAccountDisplayed()
+        await signUpLoginPage.doLoginSuccess(email, password)
+        await accountCreatedPage.verifyTheLoggedInUsername(fullName)
+
+        await mainPage.doClickOnLogOutButton()
+        await signUpLoginPage.isNewUserFormDisplayed()
+        await signUpLoginPage.isLoginToYourAccountDisplayed()
+    })
+    test("Test Case 5: Register User with existing email", async () => {
+
+        const email = loginData.loginEmail
+        const fullName = loginData.loginFullName
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnSignUpLoginButton()
+
+        await signUpLoginPage.isNewUserFormDisplayed()
+        await signUpLoginPage.doNewUserSignUp(fullName, email)
+        await signUpLoginPage.verifyErrorMessageEmailAlreadyExist()
+
+    })
+    test("Test Case 6: Contact Us Form", async () => {
+
+        const {
+            fullName, subject, msg
+        } = customerInfo()
+        const email = await mainPage.generateEmailAddress(fullName)
+        const path = loginData.fileUploadPath
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnContactUsButton()
+
+        await contactUsPage.isGetInTouchDisplayed()
+        await contactUsPage.doEnterNameEmailSubjectAndMessage(fullName, email, subject, msg)
+        await contactUsPage.doUploadFile(path)
     })
 })
