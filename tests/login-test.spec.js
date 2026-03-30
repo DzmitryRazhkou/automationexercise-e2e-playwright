@@ -7,6 +7,8 @@ const loginData = require("../fixture/login-data.json");
 import AccountInformationPage from "../pom/AccountInformationPage";
 import AccountCreatedPage from "../pom/AccountCreatedPage";
 import ContactUsPage from "../pom/ContactUsPage";
+import ProductsPage from "../pom/ProductsPage";
+import CartPage from "../pom/CartPage";
 
 let page;
 let context;
@@ -19,6 +21,8 @@ let signUpLoginPage;
 let accountInfoPage;
 let accountCreatedPage;
 let contactUsPage
+let productsPage
+let cartPage;
 
 test.describe("Login Page", async () => {
     const blockedDomains = ['doubleclick.net', 'googlesyndication.com', 'googleadservices.com', 'adservice.google.com', 'adsystem.com', 'facebook.net', 'analytics'];
@@ -49,6 +53,8 @@ test.describe("Login Page", async () => {
         accountInfoPage = new AccountInformationPage(page)
         accountCreatedPage = new AccountCreatedPage(page)
         contactUsPage = new ContactUsPage(page)
+        productsPage = new ProductsPage(page)
+        cartPage = new CartPage(page)
     });
     test.afterEach(async () => {
         await context.close();
@@ -113,7 +119,6 @@ test.describe("Login Page", async () => {
     })
     test("Test Case 3: Login User with incorrect email and password", async () => {
 
-
         const {fullName, psw} = customerInfo()
         const email = await mainPage.generateEmailAddress(fullName)
 
@@ -173,5 +178,40 @@ test.describe("Login Page", async () => {
         await contactUsPage.isGetInTouchDisplayed()
         await contactUsPage.doEnterNameEmailSubjectAndMessage(fullName, email, subject, msg)
         await contactUsPage.doUploadFile(path)
+    })
+    test("Test Case 7: Verify All Products and product detail page", async () => {
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnProductsButton()
+        await productsPage.areAllProductsDisplayed()
+        await productsPage.verifyProductsVisible()
+        await productsPage.doClickOnTheFirstViewProduct()
+        await productsPage.isProductDetailsVisible()
+        await productsPage.doVerifyProductNameCategoryPriceAvailabilityConditionBrand()
+    })
+    test("Test Case 8: Search Product", async () => {
+
+        const productName = loginData.productName
+        const searchedProduct = loginData.searchedProduct
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnProductsButton()
+        await productsPage.areAllProductsDisplayed()
+        await productsPage.verifyProductsVisible()
+        await productsPage.doPerformSearch(productName)
+        await productsPage.validatedSearchedProduct(searchedProduct)
+    })
+    test("Test Case 9: Verify Subscription in Cart page", async () => {
+
+        const {fullName} = customerInfo()
+        const email = await mainPage.generateEmailAddress(fullName)
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnCartButton()
+        await cartPage.isSubscriptionLabelDisplayed()
+        await cartPage.doTypeEmailForSubscription(email)
     })
 })

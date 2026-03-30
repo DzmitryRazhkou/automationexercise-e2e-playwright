@@ -3,6 +3,8 @@ import SignUpLoginPage from "./SignUpLoginPage";
 import {mainPageLocators} from "../locators/selectors";
 import AccountCreatedPage from "./AccountCreatedPage";
 import ContactUsPage from "./ContactUsPage";
+import ProductsPage from "./ProductsPage";
+import CartPage from "./CartPage";
 
 class MainPage extends BasePage {
     constructor(page) {
@@ -12,6 +14,8 @@ class MainPage extends BasePage {
         this.contactUsButton = page.locator(mainPageLocators.contactUsButtonLocator)
         this.deleteButton = page.locator(mainPageLocators.deleteButtonLocator)
         this.logOutButton = page.locator(mainPageLocators.logOutButtonLocator)
+        this.productsButton = page.locator(mainPageLocators.productsButtonLocator)
+        this.cartButton = page.getByRole("link", { name: "Cart" })
     }
 
     async isLogoDisplayed() {
@@ -48,6 +52,22 @@ class MainPage extends BasePage {
 
         console.log("User Navigates On The new 'SignUpLoginPage'")
         return new ContactUsPage(this.page)
+    }
+
+    async doClickOnProductsButton() {
+        console.log("User Click On the 'Products' button");
+        await this.productsButton.click();
+
+        console.log("User Navigates On The new 'ProductsPage'")
+        return new ProductsPage(this.page)
+    }
+
+    async doClickOnCartButton() {
+        console.log("User Click On the 'Cart' button");
+        await this.cartButton.click()
+
+        console.log("User Navigates On The new 'CartPage'")
+        return new CartPage(this.page)
     }
 }
 
