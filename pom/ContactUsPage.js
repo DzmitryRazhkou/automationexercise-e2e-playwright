@@ -1,6 +1,5 @@
 import BasePage from "./BasePage";
 import {contactUsPageLocators} from "../locators/selectors";
-import SignUpLoginPage from "./SignUpLoginPage";
 
 class ContactUsPage extends BasePage {
     constructor(page) {

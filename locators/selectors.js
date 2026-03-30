@@ -3,7 +3,9 @@ export const mainPageLocators = {
     signUpLoginButtonLocator: "//a[@href='/login']",
     contactUsButtonLocator: "//a[@href='/contact_us']",
     deleteButtonLocator: "//a[@href='/delete_account']",
+    productsButtonLocator: "//a[@href='/products']",
     logOutButtonLocator: "//a[@href='/logout']",
+    cartButtonLocator: "View Cart",
 }
 
 export const signUpLoginPageLocators = {
@@ -64,4 +66,24 @@ export const contactUsPageLocators = {
     messageInputLocator: "[data-qa='message']",
     uploadFileLocator: "input[name='upload_file']",
     submitButtonLocator: "input[data-qa='submit-button']"
+}
+
+export const productsPageLocators = {
+
+    allProductsLabelLocator: "All Products",
+    allProductsListLocator: "//div[@class='product-image-wrapper']/div/div/img",
+    allProductWrapperLocator: "//div[@class='choose']/ul/li/a",
+    productDetailsLocator: "//div[@class='product-details']",
+    productInfoLocator: "//div[@class='product-information']",
+    productSearchInputLocator: "Search Product",
+    submitSearchLocator: "//button[@id='submit_search']",
+    searchedProductLocator: "//div[@class='single-products']"
+}
+
+export const cartPageLocators = {
+
+    subscriptionLabelLocator: "Subscription",
+    yourEmailAddressInputLocator: "Your email address",
+    arrowIconButtonLocator: "//button[@id='subscribe']",
+    successfullySubscribedErrorMsgLocator: "You have been successfully subscribed!"
 }
