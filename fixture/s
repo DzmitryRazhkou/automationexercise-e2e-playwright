@@ -1,0 +1,23 @@
+For every match involving 'POL', show the matchid, date and the number of goals scored.
+
+SELECT a.matchid, b.mdate, COUNT(a.gtime)
+FROM goal AS a
+JOIN game AS b
+ON a.matchid=b.id
+WHERE b.team1 IS NOT NULL
+AND b.team1 = 'POL'
+GROUP BY a.stadium
+
+
+WHERE a.stadium= 'National Stadium, Warsaw'
+AND b.id IS NOT NULL
+
+SELECT MAX(sal)
+FROM emp
+WHERE sal < (SELECT MAX(sal) FROM emp)
+
+SELECT cat, COUNT(*)
+FROM Orders
+WHERE created_at < '2025'
+GROUP BY cat
+HAVING COUNT(*) > 100

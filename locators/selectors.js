@@ -5,7 +5,7 @@ export const mainPageLocators = {
     deleteButtonLocator: "//a[@href='/delete_account']",
     productsButtonLocator: "//a[@href='/products']",
     logOutButtonLocator: "//a[@href='/logout']",
-    cartButtonLocator: "View Cart",
+    cartButtonLocator: "(//a[@href='/view_cart'])[1]",
 }
 
 export const signUpLoginPageLocators = {
@@ -77,7 +77,12 @@ export const productsPageLocators = {
     productInfoLocator: "//div[@class='product-information']",
     productSearchInputLocator: "Search Product",
     submitSearchLocator: "//button[@id='submit_search']",
-    searchedProductLocator: "//div[@class='single-products']"
+    searchedProductLocator: "//div[@class='single-products']",
+    productsLocator: "//div[@class='product-image-wrapper']",
+    addToCartLocator: "Add to cart",
+    continueShoppingButtonLocator: "Continue Shopping",
+    viewCartButtonLocator: "View Cart",
+    proceedToCheckoutButtonLocator: "Proceed To Checkout",
 }
 
 export const cartPageLocators = {
@@ -85,5 +90,24 @@ export const cartPageLocators = {
     subscriptionLabelLocator: "Subscription",
     yourEmailAddressInputLocator: "Your email address",
     arrowIconButtonLocator: "//button[@id='subscribe']",
-    successfullySubscribedErrorMsgLocator: "You have been successfully subscribed!"
+    successfullySubscribedErrorMsgLocator: "You have been successfully subscribed!",
+    cartProductDescriptionLocator: "//td[@class='cart_description']/h4",
+    cartProductPriceLocator: "//td[@class='cart_price']/p",
+    cartProductQuantityLocator: "//td[@class='cart_quantity']/button",
+    registerLoginButtonCheckoutFormLocator: "//a[@href='/login']/u",
+    proceedToCheckoutButtonLocator: "Proceed To Checkout",
+    orderMessageInputLocator: "//textarea[@name='message']",
+    placeOrderButtonLocator: "//a[@href='/payment']"
+}
+
+export const paymentPageLocators = {
+    paymentLabelLocator: "//h2[contains(text(), 'Payment')]",
+    nameOnCardInputLocator: "//input[@data-qa='name-on-card']",
+    cartNumberInputLocator: "//input[@data-qa='card-number']",
+    cvcInputLocator: "//input[@data-qa='cvc']",
+    expiryMonthInputLocator: "//input[@data-qa='expiry-month']",
+    expiryYearInputLocator: "//input[@data-qa='expiry-year']",
+    payButtonLocator: "//button[@data-qa='pay-button']",
+    orderPlacedMessageLocator: "//h2[@data-qa='order-placed']",
+    successMessageLocator: "//p[contains(text(), 'Congratulations! Your order has been confirmed!')]"
 }

@@ -1,6 +1,7 @@
 import {expect} from "@playwright/test";
 import {productsPageLocators} from "../locators/selectors";
 import BasePage from "./BasePage";
+import CartPage from "./CartPage";
 
 class ProductsPage extends BasePage {
     constructor(page) {
@@ -13,6 +14,11 @@ class ProductsPage extends BasePage {
         this.productSearchInput = page.getByPlaceholder(productsPageLocators.productSearchInputLocator)
         this.submitSearch = page.locator(productsPageLocators.submitSearchLocator)
         this.searchedProduct = page.locator(productsPageLocators.searchedProductLocator).filter({hasText: "Rose Pink Embroidered Maxi Dress"})
+        this.products = page.locator(productsPageLocators.productsLocator)
+        this.addToCart = page.getByText(productsPageLocators.addToCartLocator)
+        this.continueShoppingButton = page.getByRole("button", {name: productsPageLocators.continueShoppingButtonLocator})
+        this.viewCartButton = page.getByText(productsPageLocators.viewCartButtonLocator)
+        this.proceedToCheckoutButton = page.getByText(productsPageLocators.proceedToCheckoutButtonLocator)
     }
 
     async areAllProductsDisplayed() {
@@ -92,6 +98,36 @@ class ProductsPage extends BasePage {
 
         console.log(`=====> User Validates On The Searched Product {} <===== `, searchedProduct)
         await expect(await this.searchedProduct).toContainText(searchedProduct)
+    }
+
+    async doHoverClickAddToCart(index) {
+
+        console.log(`=====> User Hovers On The ${index}-ish Product <===== `)
+        await this.products.nth(index).hover()
+
+        console.log(`=====> User Clicks On The ${index}-ish Product <===== `)
+        await this.addToCart.nth(index).click({force: true})
+    }
+
+    async doClickContinueShoppingButton() {
+        console.log(`=====> User Clicks On The 'Continue Shopping' Button <===== `)
+        await this.continueShoppingButton.click()
+    }
+
+    async doClickOnViewCartButton() {
+        console.log(`=====> User Clicks On The 'View Cart' Button <===== `)
+        await this.viewCartButton.click()
+
+        console.log("User Navigates On The new 'CartPage'")
+        return new CartPage(this.page)
+    }
+
+    async doClickProceedToCheckoutButton() {
+        console.log(`=====> User Clicks On The 'Proceed To Checkout' Button <===== `)
+        await this.proceedToCheckoutButton.click()
+
+        console.log("User Navigates On The new 'CartPage'")
+        return new CartPage(this.page)
     }
 }
 

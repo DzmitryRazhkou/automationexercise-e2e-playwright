@@ -15,7 +15,7 @@ class MainPage extends BasePage {
         this.deleteButton = page.locator(mainPageLocators.deleteButtonLocator)
         this.logOutButton = page.locator(mainPageLocators.logOutButtonLocator)
         this.productsButton = page.locator(mainPageLocators.productsButtonLocator)
-        this.cartButton = page.getByRole("link", { name: "Cart" })
+        this.cartButton = page.locator(mainPageLocators.cartButtonLocator)
     }
 
     async isLogoDisplayed() {
