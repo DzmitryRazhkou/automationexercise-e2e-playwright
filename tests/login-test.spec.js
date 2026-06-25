@@ -9,6 +9,7 @@ import AccountCreatedPage from "../pom/AccountCreatedPage";
 import ContactUsPage from "../pom/ContactUsPage";
 import ProductsPage from "../pom/ProductsPage";
 import CartPage from "../pom/CartPage";
+import PaymentPage from "../pom/PaymentPage"
 
 let page;
 let context;
@@ -23,6 +24,7 @@ let accountCreatedPage;
 let contactUsPage
 let productsPage
 let cartPage;
+let paymentPage;
 
 test.describe("Login Page", async () => {
     const blockedDomains = ['doubleclick.net', 'googlesyndication.com', 'googleadservices.com', 'adservice.google.com', 'adsystem.com', 'facebook.net', 'analytics'];
@@ -55,6 +57,7 @@ test.describe("Login Page", async () => {
         contactUsPage = new ContactUsPage(page)
         productsPage = new ProductsPage(page)
         cartPage = new CartPage(page)
+        paymentPage = new PaymentPage(page)
     });
     test.afterEach(async () => {
         await context.close();
@@ -213,5 +216,155 @@ test.describe("Login Page", async () => {
         await mainPage.doClickOnCartButton()
         await cartPage.isSubscriptionLabelDisplayed()
         await cartPage.doTypeEmailForSubscription(email)
+    })
+    test("Test Case 10: Add Products in Cart", async () => {
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnProductsButton()
+        await productsPage.doHoverClickAddToCart(0)
+        await productsPage.doClickContinueShoppingButton()
+        await productsPage.doHoverClickAddToCart(2)
+        await productsPage.doClickOnViewCartButton()
+        await cartPage.doVerifyPricesQuantityTotalPrice()
+    })
+    test("Test Case 11: Place Order: Register while Checkout", async () => {
+
+        const {
+            fullName,
+            psw,
+            firstName,
+            lastName,
+            bookName,
+            addressFirstLine,
+            addressSecondLine,
+            state,
+            city,
+            zipCode,
+            phoneNumber,
+            msg
+        } = customerInfo()
+        const email = await mainPage.generateEmailAddress(fullName)
+        const creditCardNumber = loginData.creditCardNumber
+        const cvc = loginData.cvc
+        const expiry = loginData.expiryDate
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnProductsButton()
+        await productsPage.doHoverClickAddToCart(0)
+        await productsPage.doClickOnViewCartButton()
+        await productsPage.doClickProceedToCheckoutButton()
+        await cartPage.doClickRegisterLoginButton()
+
+        await signUpLoginPage.isNewUserFormDisplayed()
+        await signUpLoginPage.doNewUserSignUp(fullName, email)
+
+        await accountInfoPage.isEnterAccountInformationVisible()
+        await accountInfoPage.selectRandomGender()
+        await accountInfoPage.doEnterPsw(psw)
+        await accountInfoPage.doSelectDOB()
+        await accountInfoPage.doCheckBoxes()
+        await accountInfoPage.doAddressInformation(firstName, lastName, bookName, addressFirstLine, addressSecondLine, state, city, zipCode, phoneNumber);
+
+        await accountCreatedPage.isAccountCreatedVisible()
+        await accountCreatedPage.doClickOnContinueButton()
+        await accountCreatedPage.verifyTheLoggedInUsername(fullName)
+
+        await mainPage.doClickOnCartButton()
+        await cartPage.doClickProceedToCheckoutButton()
+        await cartPage.doTypeOrderMessage(msg)
+        await cartPage.doClickPlaceOrder()
+        await paymentPage.isPaymentLabelDisplayed()
+        await paymentPage.doFillOutPaymentInfo(fullName, creditCardNumber, cvc, expiry)
+        await paymentPage.doClickPayAndConfirmOrder()
+        await paymentPage.isYourOrderHasBeenPlacedSuccessfully()
+
+        await mainPage.doClickOnDeleteButton()
+        await accountCreatedPage.verifyAccountDeletedMsg()
+        await accountCreatedPage.isContinueButtonVisible()
+    })
+    test("Test Case 12: Place Order: Register before Checkout", async () => {
+
+        const {
+            fullName,
+            psw,
+            firstName,
+            lastName,
+            bookName,
+            addressFirstLine,
+            addressSecondLine,
+            state,
+            city,
+            zipCode,
+            phoneNumber,
+            msg
+        } = customerInfo()
+        const email = await mainPage.generateEmailAddress(fullName)
+        const creditCardNumber = loginData.creditCardNumber
+        const cvc = loginData.cvc
+        const expiry = loginData.expiryDate
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnSignUpLoginButton()
+
+        await signUpLoginPage.isNewUserFormDisplayed()
+        await signUpLoginPage.doNewUserSignUp(fullName, email)
+
+        await accountInfoPage.isEnterAccountInformationVisible()
+        await accountInfoPage.selectRandomGender()
+        await accountInfoPage.doEnterPsw(psw)
+        await accountInfoPage.doSelectDOB()
+        await accountInfoPage.doCheckBoxes()
+        await accountInfoPage.doAddressInformation(firstName, lastName, bookName, addressFirstLine, addressSecondLine, state, city, zipCode, phoneNumber);
+
+        await accountCreatedPage.isAccountCreatedVisible()
+        await accountCreatedPage.doClickOnContinueButton()
+        await accountCreatedPage.verifyTheLoggedInUsername(fullName)
+
+        await mainPage.doClickOnProductsButton()
+        await productsPage.doHoverClickAddToCart(0)
+        await mainPage.doClickOnCartButton()
+        await cartPage.doClickProceedToCheckoutButton()
+        await cartPage.doTypeOrderMessage(msg)
+        await cartPage.doClickPlaceOrder()
+        await paymentPage.isPaymentLabelDisplayed()
+        await paymentPage.doFillOutPaymentInfo(fullName, creditCardNumber, cvc, expiry)
+        await paymentPage.doClickPayAndConfirmOrder()
+        await paymentPage.isYourOrderHasBeenPlacedSuccessfully()
+
+        await mainPage.doClickOnDeleteButton()
+        await accountCreatedPage.verifyAccountDeletedMsg()
+        await accountCreatedPage.isContinueButtonVisible()
+    })
+    test("Test Case 13: Place Order: Login before Checkout", async () => {
+
+        const email = loginData.loginEmail
+        const password = loginData.loginPsw
+        const fullName = loginData.loginFullName
+        const {msg} = customerInfo()
+        const creditCardNumber = loginData.creditCardNumber
+        const cvc = loginData.cvc
+        const expiry = loginData.expiryDate
+
+        await mainPage.navigateToMainPageURL()
+        await mainPage.isLogoDisplayed()
+        await mainPage.doClickOnSignUpLoginButton()
+
+        await signUpLoginPage.isLoginToYourAccountDisplayed()
+        await signUpLoginPage.doLoginSuccess(email, password)
+        await accountCreatedPage.verifyTheLoggedInUsername(fullName)
+
+        await mainPage.doClickOnProductsButton()
+        await productsPage.doHoverClickAddToCart(0)
+        await mainPage.doClickOnCartButton()
+        await cartPage.doClickProceedToCheckoutButton()
+        await cartPage.doTypeOrderMessage(msg)
+        await cartPage.doClickPlaceOrder()
+        await paymentPage.isPaymentLabelDisplayed()
+        await paymentPage.doFillOutPaymentInfo(fullName, creditCardNumber, cvc, expiry)
+        await paymentPage.doClickPayAndConfirmOrder()
+        await paymentPage.isYourOrderHasBeenPlacedSuccessfully()
     })
 })
